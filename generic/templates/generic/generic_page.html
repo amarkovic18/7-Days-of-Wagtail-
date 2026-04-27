@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static wagtailimages_tags wagtailcore_tags %}
+
+{% block body_class %}template-genericpage{% endblock %}
+
+{% block extra_css %}
+{% endblock extra_css %}
+
+{% block content %}
+
+{% image page.banner_image fill-1400x420 as img %}
+<img src="{{img.url}}" alt="{{img.alt}}" style="width:100%;height:auto;">
+<h1 class="banner_title1">{{page.banner_title}}</h1>
+<p class="introduction1">{{page.introduction}}</p>
+{% for block in page.body  %}
+{% if block.block_type == 'part' %}
+<div class="section1">
+{% image block.value.image fill-320x320 as img %}    
+    <img src="{{img.url}}" width="{{img.width}}" height="{{img.height}}" style="width:100%;height:auto;display:block;">
+    <h2 class="heading1">{{block.value.heading}}</h2>
+    <div class="paragraph1">{{block.value.paragraph}}</div>
+  </div>
+    {% else %}
+    <div class="article">
+    {% if block.block_type == 'part2' %}
+    <div class="section2">
+        <h2 class="heading2">{{block.value.heading}}</h2>
+        <div class="paragraph2">{{block.value.paragraph}}</div>
+    </div>
+    {% elif block.block_type == 'image' %}
+    <div class="section3">
+    {% image block.value fill-400x400 as img %}
+    <img src="{{img.url}}" width="{{img.width}}"" height="{{img.height}}" >
+    </div>
+   
+    {% endif %}
+    </div>
+    {% endif %}
+{% endfor %}
+{% endblock content %}

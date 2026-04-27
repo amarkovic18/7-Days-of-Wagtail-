@@ -1,0 +1,80 @@
+{% load static wagtailcore_tags wagtailuserbar %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>
+            {% block title %}
+            {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
+            {% endblock %}
+            {% block title_suffix %}
+            {% wagtail_site as current_site %}
+            {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
+            {% endblock %}
+        </title>
+        {% if page.search_description %}
+        <meta name="description" content="{{ page.search_description }}" />
+        {% endif %}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        {# Force all links in the live preview panel to be opened in a new tab #}
+        {% if request.in_preview_panel %}
+        <base target="_blank">
+        {% endif %}
+
+        {# Global stylesheets #}
+        <link rel="stylesheet" type="text/css" href="{% static 'css/sevendays.css' %}">
+        <!-- Option 1: Include in HTML -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+        {% block extra_css %}
+        {# Override this in templates to add extra stylesheets #}
+        {% endblock %}
+    </head>
+
+    <body class="{% block body_class %}{% endblock %}">
+        <div class="flex flex row justify-between items-center bg-amber-400/80 w-full h-20">
+            <div class="ml-40 items-center justify-center">
+                <h1 class="uppercase text-2xl text-white">Zoopark</h3>
+            </div>
+            <div class="flex flex-row mr-60">
+                <a href="/" class="px-8 font-bold text-lg text-white hover:underline transform transition-transform
+                ease-in-duration-100 hover:translate-x-1">HOME</a>
+                <a href="/generic-page/" class="px-8 text-white text-lg hover:underline transform transition-transform
+                ease-in-duration-100 hover:translate-x-1">GENERIC PAGE</a>
+                <a href="{{settings.site_settings.SocialMediaSettings.instagram}}" class="px-8 transform transition-transform
+                ease-in-duration-100 hover:translate-x-1">
+               <span class="inline-flex items-center justify-center text-white text-md">
+              <i class="bi bi-instagram"></i></span></a>
+               <a href="{{settings.site_settings.SocialMediaSettings.facebook}}" class="px-8 transform transition-transform
+                ease-in-duration-100 hover:translate-x-1"">
+               <span class="inline-flex items-center justify-center text-white text-md">
+              <i class="bi bi-facebook"></i></span></a>
+            </div>
+             </div>
+        {% wagtailuserbar %}
+        <main>
+        {% block content %}{% endblock %}
+        </main>
+        <footer>
+           {% if settings.site_settings.SocialMediaSettings.instagram %}
+           <a href="{{settings.site_settings.SocialMediaSettings.instagram}}">
+            <span class="text-white text-3xl px-6">
+            <i class="bi bi-instagram"></i></span></a>
+           {% endif %}
+            {% if settings.site_settings.SocialMediaSettings.facebook %}
+           <a href="{{settings.site_settings.SocialMediaSettings.facebook}}">
+            <span class="text-white text-3xl">
+            <i class="bi bi-facebook"></i></span></a>
+           {% endif %}
+
+        </footer>
+
+        {# Global javascript #}
+        <script type="text/javascript" src="{% static 'js/sevendays.js' %}"></script>
+
+        {% block extra_js %}
+        {# Override this in templates to add extra javascript #}
+        {% endblock %}
+    </body>
+</html>
